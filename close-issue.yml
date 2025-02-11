@@ -1,0 +1,18 @@
+# Resolving an issue
+- name: Resolve the issue using AWX
+  community.general.jira:
+    uri: "{{ url }}" # url
+    username: "{{ user }}" # username
+    password: "{{ pass }}" # password
+    issue: "TM-{{ issue.meta.key }}" # issue number
+    operation: "{{ type }}" # transition (aka Resolve)
+    status: Resolve Issue
+    fields:
+      resolution:
+        name: Fixed
+        description: "{{ descript }}" # description
+        Resolution Date: "{{ fixdate }}" # date of close
+  register: issue_resolve
+
+- name: Results of Resolve Issue
+  debug: var=issue_resolve.stdout
