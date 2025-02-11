@@ -1,2 +1,8 @@
----
-- include: close-issue.yml
+- hosts: all
+  become: yes
+  gather_facts: false
+  roles:
+    - { role: create-issue, tags: ["create-issue"]}
+    - { role: edit-issue, tags: ["edit-issue"]}
+    - { role: close-issue, tags: ["close-issue"]}
+    - { role: get-sprint, tags: ["get-sprint"]}
