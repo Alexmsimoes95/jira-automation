@@ -13,7 +13,6 @@
     body_format: json
     headers:
       Authorization: "Basic {{ baseuser }}"
-    #  Content-Type: application/json
     force_basic_auth: True
   register: sprintID
 
