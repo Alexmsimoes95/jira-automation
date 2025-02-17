@@ -4,7 +4,7 @@
     uri: "{{ url }}" # url
     username: "{{ user }}" # username
     password: "{{ pass }}" # password
-    issue: "TM-{{ issue.meta.key }}" # issue number
+    issue: "{{ issue.meta.key }}" # issue number
     operation: "{{ type }}" # transition (aka Resolve)
     status: Resolve Issue
     fields:
