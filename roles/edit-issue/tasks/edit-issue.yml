@@ -6,7 +6,7 @@
     password: "{{ pass }}" # password
     project: "{{ project }}" # project
     operation: "{{ type }}" # create/edit/transition (aka resolve)
-    issue: "TM-{{ issue }}" # jira number
+    issue: "{{ issue }}" # jira number
     status: Edit Issue
     fields:
       summary: "{{ jira_title }}" # title
