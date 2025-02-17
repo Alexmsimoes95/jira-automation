@@ -16,9 +16,7 @@
       customfield_10100: "{{ sprintID }}" # sprint ID
       labels: "{{ envi }}" # environment labels
   register: issue_create
-  #when: issue_type is contains('Task')
 
 - name: Results of Create Issue
   debug:
     var: issue_create
-  #when: issue_type is contains('Task')
