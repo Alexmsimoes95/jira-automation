@@ -15,6 +15,10 @@ Start by launching the Get-Sprint ID, to gather the ID related to the project Na
 
 Next dependent of what you want to do, you can launch the close-issue to resolve the issue that is **IN PROGRESS** or **OPEN**, can launch the create issue for creating a issue/task or epic in jira and also can launch the edit issue to edit an open issue.
 
+- [x] Run the Get-Sprint ID first
+- [x] Write down the number in ID field
+- [ ] Run the job you want
+
 Close Issue - Automation details
 ================================
 ```
