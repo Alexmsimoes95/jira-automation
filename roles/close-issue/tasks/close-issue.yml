@@ -1,5 +1,5 @@
 # Resolving an issue
-- name: Resolve the issue using AWX
+- name: Resolve the issue
   community.general.jira:
     uri: "{{ url }}" # url
     username: "{{ user }}" # username
