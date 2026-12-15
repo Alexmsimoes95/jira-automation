@@ -1,5 +1,5 @@
 # EDIT Issue
-- name: Edit an issue using AWX
+- name: Edit an issue
   community.general.jira:
     uri: "{{ url }}" # url
     username: "{{ user }}" # username
