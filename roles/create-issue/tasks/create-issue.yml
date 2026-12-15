@@ -1,5 +1,5 @@
 ## CREATE ISSUE
-- name: Create an issue using AWX
+- name: Create an issue
   community.general.jira:
     uri: "{{ url }}" #url
     username: "{{ user }}" #username
