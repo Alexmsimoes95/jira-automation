@@ -1,13 +1,6 @@
 # Jira-Automation
-Jira Automation to open, edit and close issues using ansible
 
-Jira API docs
-==============
-* Agile Board: [https://developer.atlassian.com/cloud/jira/software/rest/api-group-issue/#api-rest-agile-1-0-issue-issueidorkey-get]
-* Jira Board: [https://docs.atlassian.com/jira-software/REST/9.17.0/#agile/1.0/board/{boardId}/sprint-getAllSprints]
-* Get SprintID: [https://community.atlassian.com/t5/Jira-questions/Fetch-SprintID-via-JIRA-REST-API/qaq-p/461370]
-* Auto-Assign Sprint: [https://community.atlassian.com/t5/Jira-questions/Assign-a-new-issue-to-a-named-sprint-automaticly/qaq-p/2378075]
-* Jira General API: [https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-resolutions/#api-rest-api-3-resolution-post]
+Automation to open, edit and close issues on jira platform using ansible
 
 How to use it
 =============
@@ -19,36 +12,38 @@ Next dependent of what you want to do, you can launch the close-issue to resolve
 - [x] Write down the number in ID field
 - [ ] Run the job you want
 
+Default Values
+==============
+* **uri:** `< insert your jira url >`
+* **username:** `< insert your username >` \
+* **password:** `< insert your password > *Will be encrypted`
+
 Close Issue - Automation details
 ================================
 ```
 # Resolving an issue
 - name: Resolve the issue using AWX
   community.general.jira:
-    uri: "{{ url }}" # url
-    username: "{{ user }}" # username
-    password: "{{ pass }}" # password
+    uri: "{{ url }}"
+    username: "{{ user }}"
+    password: "{{ pass }}"
     issue: "{{ issue.meta.key }}" # issue number
     operation: "{{ type }}" # transition (aka Resolve)
     status: Resolve Issue
     fields:
       resolution:
         name: Fixed
-        description: "{{ descript }}" # description
+        description: "{{ descript }}"
         Resolution Date: "{{ fixdate }}" # date of close
   register: issue_resolve
 
 - name: Results of Resolve Issue
   debug: var=issue_resolve.stdout
 ```
-
-**uri:** < insert your jira url > \
-**username:** < insert your username > \
-**password:** < insert your password > *Will be encrypted \
-**issue:** < insert issue number (gathered on get-issue playbook) > \
-**operation:** < choose the type of operation (transition (aka Resolve) > \
-**description:** < insert your description you want > \
-**Resolution Data:** < insert the resolution date in format yyyy-mm-dd >
+**issue:** `< insert issue number (gathered on get-issue playbook) >` \
+**operation:** `< choose the type of operation (transition (aka Resolve) >` \
+**description:** `< insert your description you want >` \
+**Resolution Data:** `< insert the resolution date in format yyyy-mm-dd >`
 
 Create Issue - Automation details
 =================================
@@ -56,13 +51,13 @@ Create Issue - Automation details
 ## CREATE ISSUE
 - name: Create an issue using AWX
   community.general.jira:
-    uri: "{{ url }}" #url
-    username: "{{ user }}" #username
-    password: "{{ pass }}" #password
-    project: "{{ project }}" #project
+    uri: "{{ url }}"
+    username: "{{ user }}"
+    password: "{{ pass }}"
+    project: "{{ project }}"
     operation: "{{ type }}" #create/edit/transition(resolve)
     summary: "{{ jira_title }}" #title
-    description: "{{ descript }}" # description
+    description: "{{ descript }}"
     issuetype: "{{ issue_type }}" # task/issue/bug/epic
     assignee: "{{ user }}" # user to assign
     fields:
@@ -76,10 +71,6 @@ Create Issue - Automation details
   debug:
     var: issue_create
 ```
-  
-**uri:** < insert your jira url > \
-**username:** < insert your username > \
-**password:** < insert your password > *Will be encrypted \
 **project:** < choose your project name > \
 **operation:** < choose the type of operation (create) > \
 **summary:** < insert the jira title you want for your task/issue > \
@@ -96,16 +87,16 @@ Edit Issue - Automation details
 # EDIT Issue
 - name: Edit an issue using AWX
   community.general.jira:
-    uri: "{{ url }}" # url
-    username: "{{ user }}" # username
-    password: "{{ pass }}" # password
+    uri: "{{ url }}"
+    username: "{{ user }}"
+    password: "{{ pass }}"
     project: "{{ project }}" # project
     operation: "{{ type }}" # create/edit/transition (aka resolve)
     issue: "{{ issue }}" # jira number
     status: Edit Issue
     fields:
       summary: "{{ jira_title }}" # title
-      description: "{{ descript }}" # description
+      description: "{{ descript }}"
       assignee: "{{ user }}" # assign user
       issuetype: "{{ issue_type }}" # task/issue/bug/epic
       priority:
@@ -117,10 +108,6 @@ Edit Issue - Automation details
   debug:
     var: issue_edit
 ```
-  
-**uri:** < insert your jira url > \
-**username:** < insert your username > \
-**password:** < insert your password > *Will be encrypted \
 **project:** < choose your project name > \
 **operation:** < type of operation (default: edit) > \
 **issue:** < insert the issue number you want to edit > \
@@ -143,8 +130,8 @@ Get Sprint ID - Automation details
 - name: Get Sprint ID
   uri:
     url: "{{ url }}/rest/agile/1.0/board/{{ boardID}}/sprint?state=active" # could be state=all/state=closed/
-    user: "{{ user }}" # username
-    password: "{{ pass }}" # password
+    user: "{{ user }}"
+    password: "{{ pass }}"
     method: GET
     body_format: json
     headers:
@@ -156,10 +143,14 @@ Get Sprint ID - Automation details
   debug:
     var: sprintID
 ```
-
-**url:** < insert your jira url here > *Apply it on the var {{ url }}  \
-**user:** < insert you username > \
-**password:** < insert your password > \
 **method:** GET \
 **body_format:** json \
 **Authorization:** < passed the variable to get the user and password as base64 and used in basic authentication >
+
+Jira API docs
+==============
+* Agile Board: [https://developer.atlassian.com/cloud/jira/software/rest/api-group-issue/#api-rest-agile-1-0-issue-issueidorkey-get]
+* Jira Board: [https://docs.atlassian.com/jira-software/REST/9.17.0/#agile/1.0/board/{boardId}/sprint-getAllSprints]
+* Get SprintID: [https://community.atlassian.com/t5/Jira-questions/Fetch-SprintID-via-JIRA-REST-API/qaq-p/461370]
+* Auto-Assign Sprint: [https://community.atlassian.com/t5/Jira-questions/Assign-a-new-issue-to-a-named-sprint-automaticly/qaq-p/2378075]
+* Jira General API: [https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-resolutions/#api-rest-api-3-resolution-post]
